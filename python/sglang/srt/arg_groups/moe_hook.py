@@ -390,8 +390,8 @@ def _check_mooncake_xpu_scope(cfg: Any) -> None:
             )
     if cfg.enable_two_batch_overlap or cfg.enable_single_batch_overlap:
         unsupported.append("two- or single-batch overlap")
-    if cfg.elastic_ep_backend is not None:
-        unsupported.append("elastic EP (--elastic-ep-backend)")
+    if cfg.elastic_ep_backend not in (None, "mooncake"):
+        unsupported.append(f"elastic EP backend {cfg.elastic_ep_backend!r}")
     # Both change how many tokens a rank dispatches: verify steps carry draft tokens,
     # and unpadded batches reach the MoE whole on every rank.
     if cfg.speculative_algorithm is not None:

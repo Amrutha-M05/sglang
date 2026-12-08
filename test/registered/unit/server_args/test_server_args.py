@@ -2813,7 +2813,7 @@ class TestMooncakeA2aArgs(CustomTestCase):
             {"enable_two_batch_overlap": True},
             {"enable_single_batch_overlap": True},
             {"nnodes": 2},
-            {"elastic_ep_backend": "mooncake"},
+            {"elastic_ep_backend": "nixl"},
             {"speculative_algorithm": "NGRAM"},
             {"disable_attn_tp_gather": True},
         ):
@@ -2822,6 +2822,8 @@ class TestMooncakeA2aArgs(CustomTestCase):
                     self._handle("xpu", **kwargs)
         # One attention rank per DP group dispatches its own batch unsplit.
         self._handle("xpu", attn_dp_size=4)
+        # Mooncake PG reaches XPU through TENT (kvcache-ai/Mooncake#6170).
+        self._handle("xpu", elastic_ep_backend="mooncake")
         # The restriction is XPU's alone.
         self._handle("cuda", attn_dp_size=4)
 
